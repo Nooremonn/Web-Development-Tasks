@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Meme Memory Arena</title>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<style>
+body {
+  background: #cf1c229b;
+  color: white;
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 20px;
+  text-align: center;
+}
+
+/* BIG GAME TITLE */
+.gameTitle {
+  font-size: 50px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+  text-shadow: 0 0 12px rgba(255,255,255,0.8);
+}
+
+.stats {
+  font-size: 18px;
+  margin-bottom: 15px;
+}
+#musicToggle{
+    background-color: #ffffff;
+    margin-bottom: 20px;
+    font-size: larger;
+}
+/* MAIN LAYOUT */
+.mainContainer {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 60px;
+  margin-top: 20px;
+}
+
+/* LEADERBOARD */
+.leaderboardSection {
+  width: 260px;
+  background: rgba(0,0,0,0.35);
+  padding: 20px;
+  border-radius: 12px;
+  text-align: left;
+}
+
+.leaderboardSection h3 {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+#scoreList {
+  list-style: none;
+  padding: 0;
+}
+
+#scoreList li {
+  padding: 8px;
+  margin-bottom: 8px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+/* GAME BOARD */
+#gameBoard {
+  width: 560px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  justify-content: center;
+}
+
+.card {
+  width: 120px;
+  height: 120px;
+  background: white;
+  border-radius: 10px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.2s;
+}
+
+.card:hover {
+  transform: scale(1.05);
+}
+
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: none;
+}
+
+/* WIN MESSAGE */
+#winMessage {
+  display: none;
+  margin-top: 20px;
+}
+
+#restartBtn {
+  padding: 10px 20px;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  background: white;
+  cursor: pointer;
+}
+
+#musicToggle {
+  margin-top: 10px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h1 class="gameTitle">MATCH THE CHARACTER</h1>
+
+<button id="musicToggle">🔇</button>
+
+<div class="stats">
+Moves: <span id="moves">0</span> |
+Time: <span id="timer">0</span> sec
+</div>
+
+<div class="mainContainer">
+
+  <!-- LEADERBOARD LEFT -->
+  <div class="leaderboardSection">
+    <h3>Leaderboard</h3>
+    <ul id="scoreList"></ul>
+  </div>
+
+  <!-- GAME RIGHT -->
+  <div>
+    <div id="gameBoard"></div>
+
+    <div id="winMessage">
+      <h3>YOU MATCHED ALL CARDS. AURA FARMINGGG+++++</h3>
+      <button id="restartBtn">Play Again</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- AUDIO -->
+<audio id="matchSound" src="match.mp3"></audio>
+<audio id="wrongSound" src="wrong.mp3"></audio>
+<audio id="bgMusic" src="bg.mp3" loop></audio>
+
+<script>
+$(document).ready(function(){
+
+let musicPlaying = false;
+
+$("#musicToggle").click(function(){
+  let music = document.getElementById("bgMusic");
+
+  if(!musicPlaying){
+    music.play();
+    musicPlaying = true;
+    $(this).text("🔊");
+  } else {
+    music.pause();
+    musicPlaying = false;
+    $(this).text("🔇");
+  }
+});
+
+let memeImages = [
+  "Images/A.jpg",
+  "Images/B.jpg",
+  "Images/C.jpg",
+  "Images/D.jpg",
+  "Images/F.jpg",
+  "Images/G.jpg",
+  "Images/H.jpg",
+  "Images/I.jpg"
+];
+
+let firstCard = null;
+let secondCard = null;
+let lockBoard = false;
+let moves = 0;
+let matches = 0;
+let time = 0;
+let timerInterval = null;
+let gameStarted = false;
+
+function shuffle(array){
+  return array.sort(() => 0.5 - Math.random());
+}
+
+function startTimer(){
+  timerInterval = setInterval(function(){
+    time++;
+    $("#timer").text(time);
+  },1000);
+}
+
+function initGame(){
+  $("#gameBoard").empty();
+  $("#winMessage").hide();
+
+  firstCard = null;
+  secondCard = null;
+  lockBoard = false;
+  moves = 0;
+  matches = 0;
+  time = 0;
+  gameStarted = false;
+
+  clearInterval(timerInterval);
+
+  $("#moves").text(moves);
+  $("#timer").text(time);
+
+  let deck = shuffle(memeImages.concat(memeImages));
+
+  for(let i=0;i<deck.length;i++){
+    let card = $("<div>")
+      .addClass("card")
+      .attr("data-img", deck[i]);
+
+    let img = $("<img>").attr("src", deck[i]);
+
+    card.append(img);
+    $("#gameBoard").append(card);
+  }
+
+  loadLeaderboard();
+}
+
+initGame();
+
+$("#gameBoard").on("click",".card",function(){
+
+  if(lockBoard) return;
+  if($(this).hasClass("flipped")) return;
+
+  if(!gameStarted){
+    startTimer();
+    gameStarted = true;
+  }
+
+  $(this).addClass("flipped");
+  $(this).find("img").fadeIn(200);
+
+  if(firstCard === null){
+    firstCard = $(this);
+  } else {
+    secondCard = $(this);
+    moves++;
+    $("#moves").text(moves);
+    checkMatch();
+  }
+});
+
+function checkMatch(){
+
+  let img1 = firstCard.attr("data-img");
+  let img2 = secondCard.attr("data-img");
+
+  if(img1 === img2){
+
+    document.getElementById("matchSound").play();
+    matches++;
+
+    firstCard = null;
+    secondCard = null;
+
+    if(matches === memeImages.length){
+      clearInterval(timerInterval);
+
+      setTimeout(function(){
+
+        let playerName = prompt("Enter your name:");
+
+        if(playerName){
+          saveScore(playerName, moves, time);
+        }
+
+        loadLeaderboard();
+        $("#winMessage").fadeIn();
+
+      },500);
+    }
+
+  } else {
+
+    lockBoard = true;
+    document.getElementById("wrongSound").play();
+
+    setTimeout(function(){
+      firstCard.removeClass("flipped");
+      secondCard.removeClass("flipped");
+
+      firstCard.find("img").fadeOut(200);
+      secondCard.find("img").fadeOut(200);
+
+      firstCard = null;
+      secondCard = null;
+      lockBoard = false;
+
+    },1000);
+  }
+}
+
+$("#restartBtn").click(function(){
+  initGame();
+});
+
+/* LEADERBOARD FUNCTIONS */
+
+function saveScore(name, moves, time){
+  let scores = JSON.parse(localStorage.getItem("memeScores")) || [];
+
+  scores.push({name:name, moves:moves, time:time});
+
+  scores.sort(function(a,b){
+    return a.moves - b.moves;
+  });
+
+  scores = scores.slice(0,5);
+
+  localStorage.setItem("memeScores", JSON.stringify(scores));
+}
+
+function loadLeaderboard(){
+  let scores = JSON.parse(localStorage.getItem("memeScores")) || [];
+
+  $("#scoreList").empty();
+
+  for(let i=0;i<scores.length;i++){
+    let li = $("<li>").text(
+      (i+1) + ". " +
+      scores[i].name + " - " +
+      scores[i].moves + " moves - " +
+      scores[i].time + " sec"
+    );
+
+    $("#scoreList").append(li);
+  }
+}
+
+});
+</script>
+
+</body>
+</html>
