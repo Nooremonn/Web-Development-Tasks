@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Forex Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>Forex Trading Dashboard</h1>
+
+    <div class="cards" id="cards"></div>
+
+    <div class="converter">
+        <h2>Currency Converter</h2>
+        
+        <div class="converter-inputs">
+            <div>
+                <label>From:</label>
+                <select id="from">
+                    <option value="USD">USD</option>
+                    <option value="EUR">EUR</option>
+                    <option value="GBP">GBP</option>
+                    <option value="AED">AED</option>
+                    <option value="PKR">PKR</option>
+                </select>
+            </div>
+
+            <div>
+                <label>To:</label>
+                <select id="to">
+                    <option value="PKR">PKR</option>
+                    <option value="USD">USD</option>
+                    <option value="EUR">EUR</option>
+                    <option value="GBP">GBP</option>
+                    <option value="AED">AED</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Amount:</label>
+                <input type="number" id="amount" placeholder="Enter amount">
+            </div>
+
+            <button onclick="convert()">Convert</button>
+        </div>
+
+        <div class="result" id="result"></div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

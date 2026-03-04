@@ -1,0 +1,81 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+/* ===== Header ===== */
+.header {
+  text-align: center;
+  padding: 40px 20px;
+  background-color: white;
+}
+
+.profile-img {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 15px;
+}
+
+.header h1 {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.expertise {
+  color: #555;
+  font-size: 14px;
+}
+
+.expertise span {
+  margin: 0 6px;
+}
+
+/* ===== Sections ===== */
+.section {
+  padding: 40px 60px;
+  margin: 10px;
+  border-radius: 8px;
+  background-color: #f2f2f2;
+}
+
+.section h2 {
+  margin-bottom: 15px;
+}
+
+.section p {
+  max-width: 700px;
+  line-height: 1.6;
+  color: #333;
+}
+
+/* ===== Projects ===== */
+.projects {
+  display: flex;
+  gap: 10px;
+  margin-top: 25px;
+  flex-wrap: wrap; 
+}
+
+.card {
+  width: 200px;
+  height: 200px;
+  background-color: #f2f2f2;
+  border: 1px solid #cdcaca;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+/* ===== Footer ===== */
+.footer {
+  text-align: center;
+  padding: 20px;
+  background-color: white;
+  color: #555;
+}

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CSS</title>
+    <style>
+     
+      #div1,
+      #div2 {
+        background-color: blue;
+      }
+      body {
+        background-color: aqua;
+       
+
+        background-position: scroll;
+        background-repeat: repeat-x;
+      }
+      #mainbody {
+        width: 1000px;
+        height: 540px;
+        background-color: rgba(161, 144, 144, 0.3);
+      }
+      #bannertext {
+        text-transform: capitalize;
+        text-align: center;
+        color: beige;
+        font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+        text-shadow: 2px 2px 5px lightpink;
+        padding: 5px;
+      }
+      #right > ul{
+        list-style: none;
+
+      }
+      #right > ul> li{
+        line-height: 2em;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="mainbody" class="fontstyle">
+      <div id="header">
+        <h1 id="bannertext">My web class is cool</h1>
+
+     <div>
+        <ul id="menu">
+          <li><a href="home"></a>home</li>
+          <li> <a href="about"></a>About</li>
+          <li> <a href="gallery"></a>Gallery</li>
+          <li> <a href="contact"></a>Contact Us</li>
+          <li> <a href="info"></a>Info</li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="center">
+        <div id="right">
+            <ul>
+                <li><a href="home"></a>home</li>
+          <li> <a href="about"></a>About</li>
+          <li> <a href="gallery"></a>Gallery</li>
+          <li> <a href="contact"></a>Contact Us</li>
+          <li> <a href="info"></a>Info</li>
+            </ul>
+        </div>
+        <div id="left"> 
+            <img src="" alt="">
+        </div>
+    </div>
+      </div>
+     
+    <!-- <div id="div2">This is my second div</div>
+    <div id="div3">This is my third div</div>
+    <div id="div4">This is my fourth div</div> -->
+  </body>
+</html>

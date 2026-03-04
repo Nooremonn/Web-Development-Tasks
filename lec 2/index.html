@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registration Form</title>
+</head>
+
+<body>
+
+<form>
+
+<fieldset>
+<legend><b>Personal Information</b></legend>
+
+<!-- Name -->
+<label for="name">Name:</label>
+<input type="text" id="name" name="name" required>
+<br><br>
+
+<!-- Father's Name -->
+<label for="fatherName">Father's Name:</label>
+<input type="text" id="fatherName" name="fatherName">
+<br><br>
+
+<!-- Phone -->
+<label for="phone">Phone:</label>
+<input type="tel" id="phone" pattern="[0-9]{11}" placeholder="03XXXXXXXXX" required>
+<br><br>
+
+<!-- Address -->
+<label for="address">Address:</label>
+<textarea id="address" rows="4" cols="35"></textarea>
+<br><br>
+
+<!-- Date of Birth -->
+<label for="dob">Date of Birth:</label>
+<input type="date" id="dob">
+<br><br>
+
+<!-- Email -->
+<label for="email">Email:</label>
+<input type="email" id="email" required>
+<br><br>
+
+<!-- Blood Group -->
+<label for="blood">Blood Group:</label>
+<select id="blood" >
+
+<option>A+</option>
+<option>A-</option>
+<option>B+</option>
+<option>B-</option>
+<option>AB+</option>
+<option>AB-</option>
+<option>O+</option>
+<option>O-</option>
+</select>
+<br><br>
+
+<!-- CNIC -->
+<label for="cnic">CNIC Number:</label>
+<input type="text" id="cnic" pattern="[0-9]{13}" placeholder="13 digit CNIC">
+<br><br>
+
+<!-- Gender -->
+<label>Gender:</label>
+<input type="radio" name="gender"> Male
+<input type="radio" name="gender"> Female
+<input type="radio" name="gender"> Transgender
+<br><br>
+
+<!-- Campus -->
+<label for="campus">Campus:</label>
+<input list="campuses" id="campus">
+<datalist id="campuses">
+<option value="CFD">
+<option value="Multan">
+<option value="Lahore">
+<option value="Islamabad">
+<option value="Karachi">
+</datalist>
+<br><br>
+
+<!-- Courses -->
+<label>Select Courses:</label>
+<input type="checkbox"> Math
+<input type="checkbox"> English
+<input type="checkbox"> Computer
+<br><br>
+
+<!-- File Upload -->
+<label>Upload CV:</label>
+<input type="file">
+<br><br>
+
+<button type="submit">Submit</button>
+
+</fieldset>
+
+</form>
+
+</body>
+</html>

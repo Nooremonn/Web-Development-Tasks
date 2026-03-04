@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Manager</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+      }
+
+      body {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #f3bdd3;
+      }
+
+      .wrapper {
+        background: #f499be;
+        width: 500px;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 15px 30px rgba(218, 26, 100, 0.819);
+      }
+
+      h1 {
+        text-align: center;
+        color: rgba(218, 26, 100, 0.819);
+        margin-bottom: 20px;
+      }
+
+      .input-area {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+      }
+
+      #taskInput {
+        flex: 1;
+        padding: 10px;
+        border: 2px solid rgba(218, 26, 100, 0.819);
+        border-radius: 6px;
+        outline: none;
+      }
+
+      #addBtn {
+        padding: 10px 15px;
+        background: rgba(218, 26, 100, 0.819);
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      #addBtn:hover {
+        background: rgba(228, 83, 139, 0.819);
+      }
+
+      .filters {
+        text-align: center;
+        margin-bottom: 15px;
+      }
+
+      .filters button {
+        padding: 6px 10px;
+        margin: 4px;
+        border: none;
+        border-radius: 5px;
+        background: rgba(218, 26, 100, 0.819);
+        cursor: pointer;
+        transition: 0.3s;
+        color: white;
+      }
+
+      .filters button:hover {
+        background: rgba(228, 83, 139, 0.819);
+      }
+
+      .task {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px;
+        border-bottom: 1px dashed #ccc;
+      }
+
+      .task span {
+        cursor: pointer;
+      }
+
+      .completed {
+        text-decoration: line-through;
+        color: gray;
+      }
+
+      .removeBtn {
+        background: #c0392b;
+        color: white;
+        border: none;
+        padding: 5px 10px;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="wrapper">
+      <h1>Task Manager</h1>
+
+      <div class="input-area">
+        <input
+          type="text"
+          id="taskInput"
+          placeholder="What needs to be done?"
+        />
+        <button id="addBtn">Add Task</button>
+      </div>
+
+      <div class="filters">
+        <button id="showAll">All</button>
+        <button id="showCompleted">Completed</button>
+        <button id="showPending">Pending</button>
+      </div>
+
+      <div id="taskContainer"></div>
+    </div>
+    <script>
+      const inputField = document.getElementById("taskInput");
+      const addButton = document.getElementById("addBtn");
+      const taskContainer = document.getElementById("taskContainer");
+
+      const showAllBtn = document.getElementById("showAll");
+      const showCompletedBtn = document.getElementById("showCompleted");
+      const showPendingBtn = document.getElementById("showPending");
+
+      let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+      // Save tasks to localStorage
+      function saveTasks() {
+        localStorage.setItem("tasks", JSON.stringify(tasks));
+      }
+
+      // Display tasks with optional filter
+      function displayTasks(filter = "all") {
+        taskContainer.innerHTML = "";
+
+        tasks.forEach((task, index) => {
+          if (filter === "completed" && !task.finished) return;
+          if (filter === "pending" && task.finished) return;
+
+          // Create task div
+          const div = document.createElement("div");
+          div.className = "task";
+
+          // Task text
+          const span = document.createElement("span");
+          span.textContent = task.name;
+          if (task.finished) span.classList.add("completed");
+
+          // Toggle finished
+          span.addEventListener("click", () => {
+            task.finished = !task.finished;
+            saveTasks();
+            displayTasks(filter);
+          });
+
+          // Remove button
+          const btn = document.createElement("button");
+          btn.textContent = "Remove";
+          btn.addEventListener("click", () => {
+            tasks.splice(index, 1);
+            saveTasks();
+            displayTasks(filter);
+          });
+
+          div.appendChild(span);
+          div.appendChild(btn);
+          taskContainer.appendChild(div);
+        });
+      }
+
+      // Add new task
+      addButton.addEventListener("click", () => {
+        const name = inputField.value.trim();
+        if (!name) return;
+
+        tasks.push({ name, finished: false });
+        saveTasks();
+        displayTasks();
+        inputField.value = "";
+      });
+
+      // Filter buttons
+      showAllBtn.addEventListener("click", () => displayTasks("all"));
+      showCompletedBtn.addEventListener("click", () =>
+        displayTasks("completed"),
+      );
+      showPendingBtn.addEventListener("click", () => displayTasks("pending"));
+
+      // Initial display
+      displayTasks();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Resignation Form</title>
+    <style>
+      article.main #p1 {
+        color: blue;
+        letter-spacing: 3px;
+        word-spacing: 7px;
+        line-height: 10px;
+      }
+      #p3{
+        color: brown;
+      }
+    </style>
+  </head>
+  <body>
+    <form
+      action="www.validate.com/chkreg"
+      method="POST"
+      enctype="multipart/form-data"
+    >
+      <fieldset>
+        <legend>Resignation Form</legend>
+        <!--Name-->
+        <label for="name">Name</label>
+        <input type="text" name="name" id="name" required />
+        <br /><br />
+        <!--Password-->
+        <label for="password">Password</label>
+        <input type="password" name="password" id="password" required />
+        <br /><br />
+        <!--Email-->
+        <label for="email">Email</label>
+        <input type="email" name="email" id="email" required />
+        <br /><br />
+        <!--Profie Picture-->
+        <label for="file">Profile Picture</label>
+        <input
+          type="file"
+          name="profile picture"
+          id="profile"
+          accept="image/*"
+         
+        />
+        <br /><br />
+        <label for="campus">Campus:</label>
+        <input list="camp" id="campus" />
+        <datalist id="camp">
+          <option value="CFD"></option>
+        </datalist>
+        <br /><br />
+        <label for="gender"></label>
+        <input type="radio" name="gender" />MALE
+        <input type="radio" name="gender" />FEMALE
+        <input type="radio" name="gender" />MID <br /><br />
+
+        <label for="subject">Subject</label>
+        <input type="checkbox" id="math" />Math
+        <input type="checkbox" id="eng" />eng
+        <input type="checkbox" id="urdu" />urdu <br /><br />
+        <button type="button" id="regbttn" >Submit</button>
+        <button type="reset">Cancel</button>
+      </fieldset>
+    </form>
+    <article class="main">
+      <p id="p1">
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Repellendus
+        laborum aliquid eius velit placeat, nobis ipsa ducimus numquam iste
+      </p>
+      <p id="p2">
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Officia nihil
+      </p>
+    </article>
+    <article class="second">
+      <p id="p3">
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium
+        officia veritatis culpa deserunt ex omnis vitae non quisquam eius ullam,
+        quidem iure corrupti consequatur minima commodi earum. Atque,
+        voluptatibus dolor.
+      </p>
+    </article>
+    <script>
+     document.getElementById("regbttn").addEventListener("click" , function(){
+        let button = document.getElementById("regbttn")
+        button.innerHTML = "registerd"
+        button.style.backgroundColor= "green"
+     })
+     const para = document.createElement("p");
+     const text = document.createTextNode("hello");
+     para.appendChild(text);
+     document.body.appendChild(para);
+    </script>
+  </body>
+</html>

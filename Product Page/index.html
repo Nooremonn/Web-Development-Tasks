@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GUL</title>
+
+    <!-- Google Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Dancing+Script:wght@600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+
+      body {
+        background-color: #ffffff;
+        color: #333;
+      }
+
+      /*NAVBAR */
+
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 50px;
+        background-color: #ffaeba;
+        position: relative;
+      }
+
+      .logo-img {
+        height: 60px;
+      }
+
+      /* Center*/
+
+      .brand-name {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        font-family: "Dancing Script", cursive;
+        font-size: 32px;
+        font-weight: 600;
+        color: white;
+        letter-spacing: 3px;
+      }
+
+      /* Right Icons */
+
+      .nav-right {
+        display: flex;
+        gap: 20px;
+      }
+
+      .icon {
+        font-size: 20px;
+        cursor: pointer;
+        color: white;
+        transition: 0.3s;
+      }
+
+      .icon:hover {
+        transform: scale(1.2);
+      }
+
+      /* PRODUCT */
+
+      .container {
+        display:block;
+        padding: 100px;
+        margin: 60px;
+        gap: 60px;
+      }
+
+      /* Image Section */
+
+      .product-images {
+        flex: 1;
+      }
+
+      .main-image img {
+        width: 100%;
+        border-radius: 15px;
+      }
+
+      .thumbnail-row {
+        display: flex;
+        gap: 15px;
+        margin-top: 15px;
+      }
+
+      .thumbnail-row img {
+        width: 70px;
+        border-radius: 10px;
+        cursor: pointer;
+        border: 2px solid transparent;
+      }
+
+      .thumbnail-row img:hover {
+        border: 2px solid #ff7f7f;
+      }
+
+      /* Product Details */
+
+      .product-details {
+        flex: 1;
+        
+      }
+
+      .product-details h1 {
+        font-size: 32px;
+        margin-bottom: 10px;
+        color: #ff6f91;
+      }
+
+      .brand {
+        font-weight: 600;
+        margin-bottom: 15px;
+      }
+
+      .price {
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+
+      .old-price {
+        text-decoration: line-through;
+        color: gray;
+        margin-left: 10px;
+        font-size: 18px;
+      }
+
+      .discount {
+        color: #ff6f91;
+        margin-left: 10px;
+        font-weight: 600;
+      }
+
+      .rating {
+        margin: 15px 0;
+        color: #ffb400;
+      }
+
+      /* Quantity */
+
+      .quantity {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 20px 0;
+      }
+
+      .quantity button {
+        padding: 5px 12px;
+        border: none;
+        background-color: #ff6f91;
+        color: white;
+        font-size: 16px;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+
+      .quantity input {
+        width: 40px;
+        text-align: center;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        padding: 5px;
+      }
+
+      /* Add to Cart */
+
+      .add-btn {
+        padding: 12px 25px;
+        background-color: #ff6f91;
+        color: white;
+        border: none;
+        border-radius: 30px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .add-btn:hover {
+        background-color: #ff4f7b;
+      }
+
+      /* Description */
+
+      .description {
+        margin-top: 20px;
+        line-height: 1.6;
+        color: #555;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+      <!-- LEFT: Logo -->
+      <div class="nav-left">
+        <img src="logo.png" alt="Logo" class="logo-img" />
+      </div>
+
+      <!-- CENTER: Brand Name -->
+      <div class="brand-name">GUL</div>
+
+      <!-- RIGHT: Icons -->
+      <div class="nav-right">
+        <span class="icon">🔍</span>
+        <span class="icon">🛒</span>
+        <span class="icon">📩</span>
+      </div>
+    </nav>
+
+    <!-- PRODUCT -->
+
+    <div class="container">
+      <!-- Left -->
+      <div class="product-images">
+        <div class="main-image">
+          <img src="1.png" alt="Blossom Bliss Bouquet" />
+        </div>
+
+        <div class="thumbnail-row">
+          <img src="1.png" />
+          <img src="2.png" />
+          <img src="3.png" />
+        </div>
+      </div>
+
+      <!-- Right -->
+      <div class="product-details">
+        <h1>Lily</h1>
+        <div class="brand">Floral Haven</div>
+
+        <div class="price">
+          Rs. 1,600
+          <span class="old-price">Rs. 2,200</span>
+          <span class="discount">30% OFF</span>
+        </div>
+
+        <div class="rating">⭐⭐⭐⭐⭐ (49 Reviews)</div>
+
+        <div class="quantity">
+          <button>-</button>
+          <input type="text" value="1" />
+          <button>+</button>
+        </div>
+
+        <button class="add-btn">Add to Cart</button>
+
+        <div class="description">
+          Our beaded lily flower is made with love and care, using high-quality
+          materials to create a stunning and long-lasting piece. Each petal is
+          intricately crafted with delicate beads, giving the flower a realistic
+          and elegant appearance. Perfect for adding a touch of beauty to any
+          space or as a thoughtful gift for someone special.
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

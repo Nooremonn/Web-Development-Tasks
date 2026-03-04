@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculator</title>
+
+    <style>
+      body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #dcdcdc;
+        font-family: Verdana, Geneva, Tahoma, sans-serif;
+      }
+
+      .calc {
+        background: #262626;
+        padding: 18px;
+        border-radius: 18px;
+        width: 300px;
+      }
+
+      .screen {
+        background: #333;
+        color: #fff;
+        font-size: 38px;
+        padding: 14px;
+        text-align: right;
+        border-radius: 12px;
+        margin-bottom: 15px;
+        min-height: 50px;
+        word-wrap: break-word;
+      }
+
+      .pad {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+      }
+
+      .pad button {
+        height: 58px;
+        border: none;
+        border-radius: 50%;
+        font-size: 20px;
+        cursor: pointer;
+      }
+
+      .digit {
+        background: #4d4d4d;
+        color: white;
+      }
+
+      .action {
+        background: #ff9500;
+        color: white;
+      }
+
+      .equalBtn {
+        background: #5a5a5a;
+        color: white;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="calc">
+      <div class="screen" id="output">0</div>
+
+      <div class="pad" id="keypad">
+        <button class="action" data-key="+">+</button>
+        <button class="digit" data-key="7">7</button>
+        <button class="digit" data-key="8">8</button>
+        <button class="digit" data-key="9">9</button>
+
+        <button class="action" data-key="-">-</button>
+        <button class="digit" data-key="4">4</button>
+        <button class="digit" data-key="5">5</button>
+        <button class="digit" data-key="6">6</button>
+
+        <button class="action" data-key="*">*</button>
+        <button class="digit" data-key="1">1</button>
+        <button class="digit" data-key="2">2</button>
+        <button class="digit" data-key="3">3</button>
+
+        <button class="action" data-key="/">/</button>
+        <button class="digit" data-key="0">0</button>
+        <button class="digit" data-key=".">.</button>
+        <button class="equalBtn" data-key="=">=</button>
+
+        <button class="action" data-key="clear">C</button>
+      </div>
+    </div>
+
+   <script>
+    const display = document.getElementById("output");
+    let expression = "";
+
+    const buttons = document.querySelectorAll("button");
+
+    buttons.forEach(btn => {
+      btn.addEventListener("click", function() {
+        const value = this.textContent;
+
+        if (value === "C") {
+          expression = "";
+          display.textContent = "0";
+        } else if (value === "=") {
+          try {
+            expression = eval(expression); // simple JS eval for exam
+            display.textContent = expression;
+          } catch {
+            display.textContent = "Error";
+            expression = "";
+          }
+        } else {
+          expression += value;
+          display.textContent = expression;
+        }
+      });
+    });
+  </script>
+  </body>
+</html>

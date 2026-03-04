@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculator</title>
+    <style>
+      body {
+        justify-content: center;
+        align-items: center;
+        display: flex;
+        height: 100vh;
+      }
+      .calc {
+        background-color: rgb(77, 73, 73);
+        padding: 20px;
+        border-radius: 5px;
+    
+      }
+      .display{
+        background-color: antiquewhite;
+        text-align: right;
+        margin-bottom: 10px;
+        border-radius: 2px;
+        padding-left: 3px;
+        padding-right: 3px;
+      }
+      .pad{
+        display: grid;
+        grid-template-columns: repeat(4,1fr);
+        gap: 8px;
+      }
+      button{
+        border: none;
+        border-radius: 50% ;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="calc">
+      <div class="display" id="output">0</div>
+      <div class="pad" id="keypad">
+        <button class="action">+</button>
+        <button class="digit">7</button>
+        <button class="digit">8</button>
+        <button class="digit">9</button>
+
+        <button class="action">-</button>
+        <button class="digit">4</button>
+        <button class="digit">5</button>
+        <button class="digit">6</button>
+
+        <button class="action">*</button>
+        <button class="digit">1</button>
+        <button class="digit">2</button>
+        <button class="digit">3</button>
+
+        <button class="action">/</button>
+        <button class="digit">0</button>
+        <button class="digit">.</button>
+        <button class="equalBtn">=</button>
+
+        <button class="clear">C</button>
+      </div>
+    </div>
+    <script>
+        const display = document.getElementById("output")
+        let expression = ""
+        const buttons = document.querySelectorAll("button");
+        buttons.forEach(btn =>{
+            btn.addEventListener("click" , function(){
+                const value = this.textContent;
+                if(value === "C"){
+                expression = "";
+            display.textContent = "0"}
+            else if (value === "="){
+                try{
+                    expression =eval(expression)
+                    display.textContent = expression
+                } catch{
+                    display.textContent = "Error"
+                    expression = ""
+                }
+            } else{
+                expression += value
+                display.textContent = expression
+            }
+            })
+        })
+    </script>
+  </body>
+</html>
